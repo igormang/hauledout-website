@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hauled Out haldus</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="a-head">
+  <div class="a-wrap a-head-row">
+    <span class="a-brand">
+      <svg viewBox="0 0 34 22" aria-hidden="true"><path class="mk-top" d="M1 5 Q17 7.5 33 2 L30.4 10 Q17 12.8 2.7 10.6 Z"/><path class="mk-bot" d="M3.1 12.6 Q17 14.8 29.8 12 L28.6 15.6 Q17 19.4 4.2 16 Z"/></svg>
+      <span>Hauled Out</span><span class="a-sub">Haldus</span>
+    </span>
+    <span class="a-mode" id="modeTag" hidden>Demo, ei salvesta</span>
+    <a class="a-link" id="siteLink" href="../" target="_blank" rel="noopener">Ava leht ↗</a>
+    <button class="a-btn a-btn-ghost a-btn-small" id="logoutBtn" type="button" hidden>Logi välja</button>
+  </div>
+</header>
+
+<main class="a-wrap a-main">
+  <section id="viewLogin" class="a-card a-login" hidden>
+    <h1>Paatide haldus</h1>
+    <p class="a-muted">Siin lisad ja muudad müügis olevaid paate. Kui salvestad, uueneb leht umbes minutiga.</p>
+    <form id="loginForm" class="a-form">
+      <div class="a-field">
+        <label for="lgRepo">GitHubi hoidla</label>
+        <input id="lgRepo" placeholder="kasutajanimi/hauledout-website" required autocomplete="off" spellcheck="false" autocapitalize="off">
+        <span class="a-hint">Kujul kasutajanimi/hoidla</span>
+      </div>
+      <div class="a-field">
+        <label for="lgBranch">Haru</label>
+        <input id="lgBranch" value="main" required autocomplete="off" spellcheck="false" autocapitalize="off">
+      </div>
+      <div class="a-field">
+        <label for="lgToken">Ligipääsuvõti (token)</label>
+        <input id="lgToken" type="password" required autocomplete="off" spellcheck="false" autocapitalize="off">
+        <span class="a-hint">Kuidas võtit teha, on kirjas README.md failis.</span>
+      </div>
+      <label class="a-check"><input type="checkbox" id="lgRemember" checked> Jäta mind selles seadmes meelde</label>
+      <p class="a-error" id="loginError" role="alert" hidden></p>
+      <div class="a-actions">
+        <button class="a-btn a-btn-primary" type="submit" id="loginBtn">Logi sisse</button>
+        <button class="a-btn a-btn-line" type="button" id="demoBtn">Proovi demot</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="viewList" hidden>
+    <div class="a-toolbar">
+      <div>
+        <h1>Paadid</h1>
+        <p class="a-muted" id="listCount"></p>
+      </div>
+      <button class="a-btn a-btn-primary" id="addBtn" type="button">+ Lisa paat</button>
+    </div>
+    <div class="a-notice" id="exampleNotice" hidden>
+      <p id="exampleText"></p>
+      <button class="a-btn a-btn-line a-btn-small" id="delExamplesBtn" type="button">Kustuta näidised</button>
+    </div>
+    <ul class="a-list" id="boatList"></ul>
+    <p class="a-empty" id="listEmpty" hidden>Paate veel pole. Vajuta "Lisa paat".</p>
+  </section>
+
+  <section id="viewEdit" hidden>
+    <button class="a-back" type="button" id="backBtn">← Tagasi nimekirja</button>
+    <h1 id="editTitle">Uus paat</h1>
+    <p class="a-notice a-notice-inline" id="editExample" hidden>See on näidiskuulutus. Kui salvestad, muutub see päris kuulutuseks ja "Näidis" silt kaob.</p>
+    <form id="editForm" class="a-form a-edit" novalidate>
+      <fieldset class="a-card">
+        <legend>Põhiandmed</legend>
+        <div class="a-field">
+          <span class="a-label" id="lblStatus">Staatus</span>
+          <div class="a-seg" role="radiogroup" aria-labelledby="lblStatus">
+            <label><input type="radio" name="status" value="for-sale" checked><span>Müügis</span></label>
+            <label><input type="radio" name="status" value="reserved"><span>Broneeritud</span></label>
+            <label><input type="radio" name="status" value="sold"><span>Müüdud</span></label>
+            <label><input type="radio" name="status" value="draft"><span>Peidetud</span></label>
+          </div>
+          <span class="a-hint">"Peidetud" paat ei paista lehel. "Müüdud" paat jääb lehele hallina, see näitab, et tehinguid tehakse.</span>
+        </div>
+        <div class="a-grid">
+          <div class="a-field">
+            <label for="fType">Tüüp</label>
+            <select id="fType"><option value="sail">Purjekas</option><option value="motor">Mootorpaat</option></select>
+          </div>
+          <div class="a-field a-span2">
+            <label for="fModel">Mark ja mudel <em>kohustuslik</em></label>
+            <input id="fModel" required placeholder="nt Albin Vega 27">
+          </div>
+          <div class="a-field">
+            <label for="fPrice">Hind <em>kohustuslik</em></label>
+            <input id="fPrice" inputmode="decimal" required placeholder="nt 9800">
+          </div>
+          <div class="a-field">
+            <label for="fCurrency">Valuuta</label>
+            <select id="fCurrency"><option value="EUR">EUR (€)</option><option value="SEK">SEK (kr)</option></select>
+          </div>
+          <div class="a-field">
+            <label for="fPlace">Asukoht</label>
+            <input id="fPlace" placeholder="nt Helsinki">
+          </div>
+          <div class="a-field">
+            <label for="fCondition">Seisukord</label>
+            <select id="fCondition"><option value="ready">Kasutusvalmis</option><option value="refurbished">Korrastatud</option><option value="project">Projektpaat</option></select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="a-card">
+        <legend>Pildid</legend>
+        <p class="a-hint">Esimene pilt on kaanepilt. Suured fotod vähendatakse automaatselt, nii et võid lisada otse telefonist.</p>
+        <div class="a-photos" id="photoGrid"></div>
+        <label class="a-drop" for="fPhotos"><input id="fPhotos" type="file" accept="image/*" multiple><span>+ Lisa pilte</span></label>
+        <p class="a-hint" id="photoStatus" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="a-card">
+        <legend>Tehnilised andmed</legend>
+        <p class="a-hint">Täida ainult see, mida tead. Tühjad väljad lehel ei paista.</p>
+        <div class="a-grid">
+          <div class="a-field"><label for="fYear">Aasta</label><input id="fYear" inputmode="numeric" placeholder="nt 1998"></div>
+          <div class="a-field"><label for="fLength">Pikkus (m)</label><input id="fLength" inputmode="decimal" placeholder="nt 8,25"></div>
+          <div class="a-field"><label for="fBeam">Laius (m)</label><input id="fBeam" inputmode="decimal"></div>
+          <div class="a-field"><label for="fDraft">Süvis (m)</label><input id="fDraft" inputmode="decimal"></div>
+          <div class="a-field"><label for="fWeight">Kaal (kg)</label><input id="fWeight" inputmode="numeric"></div>
+          <div class="a-field">
+            <label for="fHull">Kere materjal</label>
+            <select id="fHull"><option value="">—</option><option value="grp">Klaasplast</option><option value="aluminium">Alumiinium</option><option value="wood">Puit</option><option value="steel">Teras</option><option value="other">Muu</option></select>
+          </div>
+          <div class="a-field a-span2"><label for="fEngine">Mootor</label><input id="fEngine" placeholder="nt Yamaha F100 või Volvo Penta MD2030"></div>
+          <div class="a-field"><label for="fPower">Võimsus (hj)</label><input id="fPower" inputmode="decimal"></div>
+          <div class="a-field"><label for="fHours">Mootoritunnid</label><input id="fHours" inputmode="numeric"></div>
+          <div class="a-field">
+            <label for="fFuel">Kütus</label>
+            <select id="fFuel"><option value="">—</option><option value="diesel">Diisel</option><option value="petrol">Bensiin</option><option value="electric">Elekter</option><option value="none">Mootorita</option></select>
+          </div>
+          <div class="a-field"><label for="fBerths">Magamiskohti</label><input id="fBerths" inputmode="numeric"></div>
+          <div class="a-field">
+            <label for="fTrailer">Haagis kaasas</label>
+            <select id="fTrailer"><option value="">—</option><option value="yes">Jah</option><option value="no">Ei</option></select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="a-card">
+        <legend>Kirjeldus</legend>
+        <p class="a-hint">Kirjuta vähemalt ühes keeles. Külastaja näeb oma keelt, kui see on olemas. Kui pole, näeb ta inglise, soome, rootsi või eesti teksti.</p>
+        <div class="a-langtabs" role="tablist" aria-label="Kirjelduse keel">
+          <button type="button" role="tab" data-lang="et" aria-selected="true">Eesti<span class="a-dot" hidden></span></button>
+          <button type="button" role="tab" data-lang="fi" aria-selected="false" tabindex="-1">Soome<span class="a-dot" hidden></span></button>
+          <button type="button" role="tab" data-lang="sv" aria-selected="false" tabindex="-1">Rootsi<span class="a-dot" hidden></span></button>
+          <button type="button" role="tab" data-lang="en" aria-selected="false" tabindex="-1">Inglise<span class="a-dot" hidden></span></button>
+        </div>
+        <div class="a-langpane" data-pane="et">
+          <div class="a-field"><label for="sumEt">Lühikirjeldus (näha paadi kaardil, 1–2 lauset)</label><input id="sumEt" maxlength="200"></div>
+          <div class="a-field"><label for="descEt">Pikk kirjeldus (paadi lehel)</label><textarea id="descEt" rows="6"></textarea><span class="a-hint">Tühi rida teeb uue lõigu.</span></div>
+        </div>
+        <div class="a-langpane" data-pane="fi" hidden>
+          <div class="a-field"><label for="sumFi">Lühikirjeldus soome keeles</label><input id="sumFi" maxlength="200" lang="fi"></div>
+          <div class="a-field"><label for="descFi">Pikk kirjeldus soome keeles</label><textarea id="descFi" rows="6" lang="fi"></textarea></div>
+        </div>
+        <div class="a-langpane" data-pane="sv" hidden>
+          <div class="a-field"><label for="sumSv">Lühikirjeldus rootsi keeles</label><input id="sumSv" maxlength="200" lang="sv"></div>
+          <div class="a-field"><label for="descSv">Pikk kirjeldus rootsi keeles</label><textarea id="descSv" rows="6" lang="sv"></textarea></div>
+        </div>
+        <div class="a-langpane" data-pane="en" hidden>
+          <div class="a-field"><label for="sumEn">Lühikirjeldus inglise keeles</label><input id="sumEn" maxlength="200" lang="en"></div>
+          <div class="a-field"><label for="descEn">Pikk kirjeldus inglise keeles</label><textarea id="descEn" rows="6" lang="en"></textarea></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="a-card">
+        <legend>Varustus</legend>
+        <div class="a-field">
+          <label for="fEquipment">Üks rida on üks asi</label>
+          <textarea id="fEquipment" rows="6" placeholder="Raymarine kaardiplotter&#10;Webasto kütteseade&#10;Talvekate"></textarea>
+        </div>
+      </fieldset>
+
+      <div class="a-savebar">
+        <p class="a-error" id="saveError" role="alert" hidden></p>
+        <p class="a-progress" id="saveProgress" aria-live="polite" hidden></p>
+        <div class="a-savebar-row">
+          <button class="a-btn a-btn-primary" type="submit" id="saveBtn">Salvesta ja avalda</button>
+          <button class="a-btn a-btn-line" type="button" id="cancelBtn">Tühista</button>
+          <button class="a-btn a-btn-danger" type="button" id="deleteBtn">Kustuta paat</button>
+        </div>
+      </div>
+    </form>
+  </section>
+</main>
+
+<div class="a-toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="admin.js"></script>
+</body>
+</html>
