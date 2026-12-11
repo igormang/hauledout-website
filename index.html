@@ -2,278 +2,179 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hauled Out</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Hauled Out buys abandoned and unwanted boats from marinas and boat clubs in Finland and Sweden, and sells them on.">
+<link rel="canonical" href="https://hauledout.com/">
+<link rel="alternate" hreflang="x-default" href="https://hauledout.com/">
+<link rel="alternate" hreflang="fi" href="https://hauledout.com/fi"><link rel="alternate" hreflang="sv" href="https://hauledout.com/sv"><link rel="alternate" hreflang="fr" href="https://hauledout.com/fr"><link rel="alternate" hreflang="en" href="https://hauledout.com/">
+<meta name="description" content="We take care of abandoned boats in Finnish and Swedish harbours, so the harbour gets its berth back. We deal with the owner and the paperwork.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css?v=13">
+<script>try{if(!localStorage.getItem("lang")&&document.referrer.indexOf(location.host)<0){for(var l of navigator.languages||[navigator.language]){l=l.slice(0,2).toLowerCase();if(l=="fi"||l=="sv"||l=="fr"){location.replace(l+".html"+location.hash);break}if(l=="en")break}}}catch(e){}</script>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
-<header class="site-header">
-  <div class="wrap head-row">
-    <a class="brand" href="#top">
-      <svg viewBox="0 0 34 22" aria-hidden="true"><path class="mk-top" d="M1 5 Q17 7.5 33 2 L30.4 10 Q17 12.8 2.7 10.6 Z"/><path class="mk-bot" d="M3.1 12.6 Q17 14.8 29.8 12 L28.6 15.6 Q17 19.4 4.2 16 Z"/></svg>
-      <span>Hauled Out</span>
-    </a>
-    <nav class="nav" data-i18n-aria="aria.nav" aria-label="Main navigation">
-      <a href="#marinas" data-i18n="nav.marinas">For marinas</a>
-      <a href="#how" data-i18n="nav.how">How it works</a>
-      <a href="#boats" data-i18n="nav.boats">Boats for sale</a>
-      <a href="#faq" data-i18n="nav.faq">FAQ</a>
-    </nav>
-    <div class="langs" role="group" data-i18n-aria="aria.lang" aria-label="Language">
-      <button type="button" data-lang="fi" lang="fi" title="Suomi" aria-pressed="false">FI</button>
-      <button type="button" data-lang="sv" lang="sv" title="Svenska" aria-pressed="false">SV</button>
-      <button type="button" data-lang="en" lang="en" title="English" aria-pressed="true">EN</button>
-      <button type="button" data-lang="et" lang="et" title="Eesti" aria-pressed="false">ET</button>
-    </div>
-    <a class="btn btn-primary btn-small head-cta" href="#contact" data-i18n="nav.cta">Report a boat</a>
+<nav>
+  <div class="logo"><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1 3h26l-3 6H4z" fill="#101A22"/><path d="M4 9h20l-2 4H6z" fill="#BC4129"/></svg>HAULED OUT</div>
+  <div class="nav-r">
+    <div class="nav-links" id="nav-links"><a href="#tood">Our work</a><a href="#kuidas">How it works</a><a href="boats.html?lang=en">For sale</a></div>
+    <div class="lang"><button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-list" aria-label="Language: English"><span class="flag flag-en" aria-hidden="true"></span><span class="lang-code">EN</span><span class="chev" aria-hidden="true"></span></button><ul class="lang-list" id="lang-list" hidden><li><a href="fi.html" hreflang="fi" lang="fi"><span class="flag flag-fi" aria-hidden="true"></span>Suomi</a></li><li><a href="sv.html" hreflang="sv" lang="sv"><span class="flag flag-sv" aria-hidden="true"></span>Svenska</a></li><li><a href="fr.html" hreflang="fr" lang="fr"><span class="flag flag-fr" aria-hidden="true"></span>Français</a></li><li><a href="index.html" hreflang="en" lang="en" aria-current="true"><span class="flag flag-en" aria-hidden="true"></span>English</a></li></ul></div><!--/lang-->
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-ico" aria-hidden="true"></span>Menu</button>
   </div>
-</header>
+</nav>
 
-<main id="main">
-  <section class="hero hide-in-detail" id="top">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow" data-i18n="hero.eyebrow">For marinas and boat clubs · Finland · Sweden</p>
-        <h1><span data-i18n="hero.h1a">Abandoned boat in your marina?</span> <span class="answer" data-i18n="hero.h1b">We'll buy it.</span></h1>
-        <p class="lead" data-i18n="hero.lead">We buy boats that nobody uses any more and that sit in berths and yards for years while the fees go unpaid.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#contact" data-i18n="hero.cta1">Report a boat</a>
-          <a class="btn btn-line" href="#boats" data-i18n="hero.cta2">See boats for sale</a>
-        </div>
-        <ul class="proof">
-          <li data-i18n="hero.p1">No cost to the marina</li>
-          <li data-i18n="hero.p2">We contact the owner</li>
-          <li data-i18n="hero.p3">We lift and move the boat</li>
-        </ul>
-      </div>
-
-      <figure class="yard">
-        <div class="yard-frame">
-          <svg viewBox="0 60 600 320" role="img" aria-labelledby="yardTitle">
-            <title id="yardTitle" data-i18n="yard.alt">A sailboat on stands in a boatyard for the winter.</title>
-            <defs><clipPath id="hullClip"><path d="M104 180 Q300 190 512 148 Q498 210 462 236 Q300 262 132 226 Z"/></clipPath></defs>
-            <rect class="y-sea" x="0" y="248" width="600" height="62"/>
-            <path class="y-islet" d="M516 248 L528 236 L534 242 L543 224 L552 240 L560 231 L568 242 L578 228 L588 244 L600 236 L600 248 Z"/>
-            <path class="y-wave" d="M30 272 q12 -6 24 0 t24 0 M470 290 q12 -6 24 0 t24 0 M226 298 q10 -5 20 0 t20 0"/>
-            <rect class="y-ground" x="0" y="310" width="600" height="70"/>
-            <line class="y-edge" x1="0" y1="310" x2="600" y2="310"/>
-            <ellipse class="y-shadow" cx="300" cy="313" rx="220" ry="5"/>
-            <path class="y-gravel" d="M40 330h7M118 348h8M206 336h6M296 356h8M388 342h6M468 332h8M540 354h7M88 362h6M250 366h7M430 364h6M330 328h5"/>
-            <rect class="y-wood" x="270" y="294" width="68" height="16" rx="2"/>
-            <line class="y-grain" x1="274" y1="302" x2="334" y2="302"/>
-            <path class="y-anti y-ol" d="M258 238 L276 290 Q278 294 283 294 L316 294 Q321 294 322 289 L330 238 Z"/>
-            <path class="y-anti y-ol" d="M160 228 L166 284 Q167 288 171 288 L186 288 Q190 288 190 284 L188 230 Z"/>
-            <path class="y-hull y-ol" d="M212 192 L226 160 L372 154 Q392 156 410 168 L410 192 Z"/>
-            <path class="y-win" d="M246 166 L358 161 L368 167 L250 171 Z"/>
-            <path class="y-thin" d="M244 157 L356 152"/>
-            <path class="y-hull" d="M104 180 Q300 190 512 148 Q498 210 462 236 Q300 262 132 226 Z"/>
-            <g clip-path="url(#hullClip)">
-              <rect class="y-boot" x="80" y="208" width="460" height="6"/>
-              <rect class="y-anti" x="80" y="214" width="460" height="60"/>
-              <path class="y-cove" d="M106 189 Q300 199 508 157"/>
-            </g>
-            <path class="y-out" d="M104 180 Q300 190 512 148 Q498 210 462 236 Q300 262 132 226 Z"/>
-            <path class="y-thin" d="M146 155 L480 130 M186 181 L186 152 M432 162 L432 134"/>
-            <path class="y-rail" d="M110 181 L108 156 L146 155 L148 182"/>
-            <path class="y-rail" d="M478 154 L480 130 L506 128 L511 149"/>
-            <path class="y-stand" d="M186 310 L200 272 L214 310 M200 272 V241 M190 240 L210 242"/>
-            <path class="y-stand" d="M396 310 L410 274 L424 310 M410 274 V246 M400 245 L420 244"/>
-            <path class="y-ladder" d="M70 310 L100 186 M92 310 L120 188 M74.8 290 H96.6 M80.6 266 H102.1 M86.4 242 H107.6 M92.3 218 H113.1 M97.1 198 H117.7"/>
-          </svg>
-          <span class="stamp" aria-hidden="true" data-i18n="yard.stamp">Bought</span>
-        </div>
-        <dl class="ledger">
-          <div><dt data-i18n="yard.berthL">Berth</dt><dd>B-14</dd></div>
-          <div><dt data-i18n="yard.unpaidL">Unpaid since</dt><dd>2022</dd></div>
-          <div><dt data-i18n="yard.feesL">Marina fees</dt><dd class="paid" data-i18n="yard.feesV">Paid</dd></div>
-        </dl>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section hide-in-detail" id="marinas">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow" data-i18n="who.eyebrow">Everyone comes out ahead</p>
-        <h2 data-i18n="who.h2">One deal, three winners</h2>
-      </div>
-      <div class="who-grid">
-        <article class="who">
-          <p class="tagline" data-i18n="who.marinaL">The marina</p>
-          <h3 data-i18n="who.marinaH">The berth earns money again</h3>
-          <p data-i18n="who.marinaP"></p>
-        </article>
-        <article class="who">
-          <p class="tagline" data-i18n="who.ownerL">The owner</p>
-          <h3 data-i18n="who.ownerH">The bills stop</h3>
-          <p data-i18n="who.ownerP"></p>
-        </article>
-        <article class="who">
-          <p class="tagline" data-i18n="who.buyerL">The buyer</p>
-          <h3 data-i18n="who.buyerH">A checked boat at a fair price</h3>
-          <p data-i18n="who.buyerP"></p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section band hide-in-detail" id="how">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow" data-i18n="how.eyebrow">How it works</p>
-        <h2 data-i18n="how.h2">From a forgotten berth to a new owner</h2>
-      </div>
-      <ol class="steps">
-        <li><h3 data-i18n="how.s1h"></h3><p data-i18n="how.s1p"></p></li>
-        <li><h3 data-i18n="how.s2h"></h3><p data-i18n="how.s2p"></p></li>
-        <li><h3 data-i18n="how.s3h"></h3><p data-i18n="how.s3p"></p></li>
-        <li><h3 data-i18n="how.s4h"></h3><p data-i18n="how.s4p"></p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section hide-in-detail" id="boats">
-    <div class="wrap">
-      <div class="boats-head">
-        <div class="section-head flush">
-          <p class="eyebrow" data-i18n="boats.eyebrow">For sale</p>
-          <h2 data-i18n="boats.h2">Boats from marina clearances</h2>
-          <p class="lead" data-i18n="boats.lead"></p>
-        </div>
-        <div class="filters" role="group" data-i18n-aria="aria.filter" aria-label="Filter boats">
-          <button type="button" data-filter="all" aria-pressed="true" data-i18n="boats.all">All</button>
-          <button type="button" data-filter="sail" aria-pressed="false" data-i18n="boats.sail">Sailboats</button>
-          <button type="button" data-filter="motor" aria-pressed="false" data-i18n="boats.motor">Motorboats</button>
-        </div>
-      </div>
-      <div class="boat-grid" id="boatGrid"></div>
-      <p class="empty" id="boatEmpty" hidden></p>
-    </div>
-  </section>
-
-  <section class="boat-view" id="boatView" hidden>
-    <div class="wrap">
-      <a class="back" href="#boats"><span aria-hidden="true">←</span> <span data-i18n="detail.back">All boats</span></a>
-      <div id="boatDetail"></div>
-    </div>
-  </section>
-
-  <section class="section" id="contact">
-    <div class="wrap contact-grid">
-      <div class="marina-box">
-        <p class="eyebrow" data-i18n="mb.eyebrow">For marinas</p>
-        <h2 data-i18n="mb.h2">Got a boat like this?</h2>
-        <p class="lead" data-i18n="mb.lead"></p>
-        <div class="helps">
-          <p class="helps-h" data-i18n="mb.listH">What helps us</p>
-          <ul>
-            <li data-i18n="mb.l1"></li>
-            <li data-i18n="mb.l2"></li>
-            <li data-i18n="mb.l3"></li>
-          </ul>
-        </div>
-        <div class="direct">
-          <span class="label" data-i18n="mb.send">Send to</span>
-          <div class="copyline">
-            <a class="mail-big" id="emailLink" href="mailto:info@hauledout.com"><span id="emailText" data-email>info@hauledout.com</span></a>
-            <button type="button" class="btn btn-line btn-small" data-copy="emailText" data-i18n="form.copy">Copy</button>
-          </div>
-          <p class="phone" id="phoneLine" hidden><span data-i18n="mb.call">Or call</span> <a id="phoneLink" href="tel:"><span id="phoneText"></span></a></p>
-        </div>
-      </div>
-
-      <div class="panel" id="ask">
-        <h3 data-i18n="ask.h">Ask about a boat</h3>
-        <p class="panel-intro" data-i18n="ask.p"></p>
-        <form class="form" id="formAsk">
-          <input type="hidden" name="form_type" value="buyer">
-          <div class="row">
-            <div class="field">
-              <label for="bName"><span data-i18n="f.name">Your name</span> <span class="req" data-i18n="f.req">required</span></label>
-              <input id="bName" name="name" required autocomplete="name">
-            </div>
-            <div class="field">
-              <label for="bEmail"><span data-i18n="f.email">Email</span> <span class="req" data-i18n="f.req">required</span></label>
-              <input id="bEmail" name="email" type="email" required autocomplete="email">
-            </div>
-          </div>
-          <div class="row">
-            <div class="field">
-              <label for="bPhone"><span data-i18n="f.phone">Phone</span></label>
-              <input id="bPhone" name="phone" type="tel" autocomplete="tel">
-            </div>
-            <div class="field">
-              <label for="bBoat"><span data-i18n="f.boat">Which boat?</span></label>
-              <select id="bBoat" name="boat"></select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="bMessage"><span data-i18n="f.message">Message</span> <span class="req" data-i18n="f.req">required</span></label>
-            <textarea id="bMessage" name="message" rows="5" required data-i18n-ph="f.messagePh"></textarea>
-          </div>
-          <p class="privacy" data-i18n="f.privacy"></p>
-          <div><button class="btn btn-primary" type="submit" data-i18n="f.submitBuyer">Send question</button></div>
-        </form>
-        <div class="result" id="result" hidden aria-live="polite">
-          <h3 id="resultH" tabindex="-1"></h3>
-          <p id="resultP"></p>
-          <pre id="resultMsg"></pre>
-          <div class="cta-row">
-            <button class="btn btn-primary btn-small" type="button" id="copyMsg" data-copy="resultMsg" data-i18n="res.copyMsg">Copy message</button>
-            <button class="btn btn-line btn-small" type="button" id="editMsg" data-i18n="res.edit">Edit message</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section hide-in-detail" id="faq">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow" data-i18n="faq.eyebrow">Questions</p>
-        <h2 data-i18n="faq.h2">Frequently asked</h2>
-      </div>
-      <div class="qa-grid">
-        <div class="qa"><h3 data-i18n="faq.q1"></h3><p data-i18n="faq.a1"></p></div>
-        <div class="qa"><h3 data-i18n="faq.q2"></h3><p data-i18n="faq.a2"></p></div>
-        <div class="qa"><h3 data-i18n="faq.q3"></h3><p data-i18n="faq.a3"></p></div>
-        <div class="qa"><h3 data-i18n="faq.q4"></h3><p data-i18n="faq.a4"></p></div>
-        <div class="qa"><h3 data-i18n="faq.q5"></h3><p data-i18n="faq.a5"></p></div>
-        <div class="qa"><h3 data-i18n="faq.q6"></h3><p data-i18n="faq.a6"></p></div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap foot-row">
-    <div class="foot-brand">
-      <a class="brand" href="#top">
-        <svg viewBox="0 0 34 22" aria-hidden="true"><path class="mk-top" d="M1 5 Q17 7.5 33 2 L30.4 10 Q17 12.8 2.7 10.6 Z"/><path class="mk-bot" d="M3.1 12.6 Q17 14.8 29.8 12 L28.6 15.6 Q17 19.4 4.2 16 Z"/></svg>
-        <span>Hauled Out</span>
-      </a>
-      <p data-i18n="footer.tag"></p>
-    </div>
-    <p class="foot-mail"><span data-email>info@hauledout.com</span></p>
-    <p>© 2026 Hauled Out</p>
+<!-- AVAKUVA -->
+<section class="hero">
+  <div class="hero-media"><img src="media/sadam.jpg" srcset="media/sadam-1200.jpg 1200w, media/sadam.jpg 2000w" sizes="100vw" width="2000" height="1125" alt="Sailing boats moored in a harbour, morning light" fetchpriority="high"></div>
+  <div class="hero-txt">
+    <p class="kicker">Abandoned boat in your harbour?</p>
+    <h1><span class="line"><span>A free berth for the harbour<span class="dot">.</span></span></span><span class="line"><span>A fresh start for the boat<span class="dot">.</span></span></span></h1>
+    <p class="sub">We take care of abandoned boats in Finnish and Swedish harbours, so the harbour gets its berth back. We deal with the owner and the paperwork.</p>
+    <div class="cta"><a class="btn btn-light" href="#kontakt">Report a boat</a><a class="btn btn-text" href="#tood">See our work</a></div>
   </div>
-</footer>
+</section>
 
-<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" data-i18n-aria="detail.photos" aria-label="Photos">
-  <img id="lbImg" alt="">
-  <button type="button" class="lb-btn lb-close" id="lbClose" data-i18n-aria="detail.close" aria-label="Close">×</button>
-  <button type="button" class="lb-btn lb-prev" id="lbPrev" data-i18n-aria="detail.prev" aria-label="Previous photo">‹</button>
-  <button type="button" class="lb-btn lb-next" id="lbNext" data-i18n-aria="detail.next" aria-label="Next photo">›</button>
-  <span class="lb-count" id="lbCount"></span>
+<div class="facts">
+  <div><b>0 €</b><span>Free for the harbour</span></div>
+  <div><b>Any size</b><span>Sailing and motor boats</span></div>
+  <div><b>FI · SE</b><span>The whole coast, incl. Åland</span></div>
 </div>
 
-<script src="app.js"></script>
+<!-- KUIDAS SEE KÄIB -->
+<section class="how" id="kuidas">
+  <p class="eyebrow">How it works</p>
+  <h2 class="reveal">Four steps to a free berth<span class="dot">.</span></h2>
+  <ol class="steps reveal">
+    <li><span class="step-no">01</span><h3>Tell us about the boat</h3><p>Send us the boat’s location and a couple of photos. Call or write, there are no forms to fill in.</p></li>
+    <li><span class="step-no">02</span><h3>We take a look</h3><p>We go through the photos and let you know if we can help.</p></li>
+    <li><span class="step-no">03</span><h3>Owner and paperwork</h3><p>We track down the owner and sort out the paperwork. It costs the harbour nothing.</p></li>
+    <li><span class="step-no">04</span><h3>The berth is free</h3><p>The boat gets a new life and the harbour gets its berth back.</p></li>
+  </ol>
+</section>
+
+<!-- MEIE TÖÖD -->
+<section class="intro" id="tood">
+  <p class="eyebrow">Our work</p>
+  <h2 class="reveal">Two burnt-out yachts.<br>Today both are sailing<span class="dot">.</span></h2>
+  <p class="lead reveal">Both boats were left sitting idle after a fire. We rebuilt them inside and now they are back in the water. Drag the slider and see the difference for yourself.</p>
+</section>
+
+<!-- PHOENIX -->
+<article class="case" id="phoenix">
+  <header class="case-head reveal">
+    <span class="case-no">01</span>
+    <h3>Phoenix</h3>
+    <p class="case-meta">Beneteau Oceanis 430 · 1989</p>
+  </header>
+
+  <div class="case-body">
+    <div class="ba-wrap reveal">
+      <div class="ba" data-ba style="--pos:50%">
+        <img class="ba-before" src="media/phx-enne-salong.jpg" alt="Phoenix saloon after the fire: soot, burnt ceiling, debris" data-pair="salong">
+        <img class="ba-after" src="media/phx-parast-salong.jpg" alt="Phoenix saloon after the refit: white walls, new cushions, varnished table">
+        <span class="ba-tag ba-tag-l">Before · 2022</span><span class="ba-tag ba-tag-r">After · 2024</span>
+        <span class="ba-line" aria-hidden="true"><span class="ba-knob"></span></span>
+        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Drag: before and after">
+      </div>
+      <div class="ba-tabs" role="tablist" aria-label="Choose view">
+        <button role="tab" aria-selected="true" data-before="media/phx-enne-salong.jpg" data-after="media/phx-parast-salong.jpg" data-pos-before="50% 50%" data-pos-after="50% 50%">Saloon</button>
+        <button role="tab" aria-selected="false" data-before="media/phx-enne-kambyys.jpg" data-after="media/phx-parast-kambyys.jpg" data-pos-before="50% 50%" data-pos-after="6% 50%">Galley</button>
+      </div>
+    </div>
+
+    <dl class="spec reveal">
+      <div><dt>Found</dt><dd>Norway, near Haugesund · October 2022</dd></div>
+      <div><dt>Condition</dt><dd>Fire had gone through the saloon and galley. Ceiling, walls and cushions black with soot, wiring melted.</dd></div>
+      <div><dt>What we did</dt><dd>Interior cleaned and painted white, new cushions, woodwork re-varnished. Hull bottom sanded and painted, Perkins diesel rebuilt.</dd></div>
+      <div><dt>First sail</dt><dd>July 2023</dd></div>
+      <div><dt>Now</dt><dd>Tenerife. After a long spell in Tallinn, we sailed her to the Canaries ourselves in spring 2026.</dd></div>
+    </dl>
+  </div>
+
+  <ol class="story reveal" aria-label="The Phoenix story in pictures">
+    <li><figure><video muted loop playsinline preload="none" poster="media/phx-enne-poster.jpg" data-src="media/phx-enne.mp4"></video><figcaption><b>Oct 2022</b>First look inside the saloon</figcaption></figure></li>
+    <li><figure><video muted loop playsinline preload="none" poster="media/phx-jaa-poster.jpg" data-src="media/phx-jaa.mp4"></video><figcaption><b>Dec 2022</b>Winter in the harbour, ice all around</figcaption></figure></li>
+    <li><figure><img loading="lazy" src="media/phx-too.jpg" alt="Phoenix interior painted white, tools on the floor"><figcaption><b>July 2023</b>Walls and ceiling go white</figcaption></figure></li>
+    <li><figure><img loading="lazy" src="media/phx-vees.jpg" alt="Phoenix in the harbour, name on the stern"><figcaption><b>Aug 2023</b>Saloon finished, boat afloat</figcaption></figure></li>
+    <li><figure><img loading="lazy" src="media/phx-mootor.jpg" alt="Rebuilt blue Perkins diesel engine"><figcaption><b>Apr 2024</b>Perkins back together</figcaption></figure></li>
+    <li><figure><img loading="lazy" src="media/phx-droon.jpg" alt="Phoenix under sail, shot from a drone"><figcaption><b>May 2024</b>Under sail</figcaption></figure></li>
+  </ol>
+  <div class="story-nav"><button type="button" class="sn-prev" aria-label="Previous picture">←</button><button type="button" class="sn-next" aria-label="Next picture">→</button></div>
+
+  <figure class="bleed reveal">
+    <video muted loop playsinline preload="none" poster="media/phx-droon-poster.jpg" data-src="media/phx-droon.mp4"></video>
+    <figcaption>Phoenix, July 2024. The same boat whose saloon was black two years earlier.</figcaption>
+  </figure>
+</article>
+
+<!-- BAVARIA 42 -->
+<article class="case" id="bavaria">
+  <header class="case-head reveal">
+    <span class="case-no">02</span>
+    <h3>SofiMar</h3>
+    <p class="case-meta">Bavaria Cruiser 42 · 2005 · twin wheels</p>
+  </header>
+
+  <div class="case-body">
+    <div class="ba-wrap reveal">
+      <div class="ba" data-ba style="--pos:50%">
+        <img class="ba-before" src="media/bav-enne-salong.jpg" alt="SofiMar’s saloon after the fire: melted window frames, burnt settee">
+        <img class="ba-after" style="object-position:24% 50%" src="media/bav-parast-salong.jpg" alt="SofiMar’s saloon after the refit: white seats, warm wood, new floor">
+        <span class="ba-tag ba-tag-l">Before · 2024</span><span class="ba-tag ba-tag-r">After · 2025</span>
+        <span class="ba-line" aria-hidden="true"><span class="ba-knob"></span></span>
+        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Drag: before and after">
+      </div>
+      <div class="ba-tabs" role="tablist" aria-label="Choose view">
+        <button role="tab" aria-selected="true" data-before="media/bav-enne-salong.jpg" data-after="media/bav-parast-salong.jpg" data-pos-before="50% 50%" data-pos-after="24% 50%">Saloon</button>
+        <button role="tab" aria-selected="false" data-before="media/bav-enne-kaardilaud.jpg" data-after="media/bav-parast-kaardilaud.jpg" data-pos-before="50% 50%" data-pos-after="34% 50%">Chart table</button>
+      </div>
+    </div>
+
+    <dl class="spec reveal">
+      <div><dt>Found</dt><dd>Northern Norway, Harstad · June 2024</dd></div>
+      <div><dt>Condition</dt><dd>The saloon and electrics burned. Window frames and the switch panel melted, cushions and headliner were destroyed.</dd></div>
+      <div><dt>What we did</dt><dd>The burnt interior was stripped out, the woodwork sanded and varnished in a workshop in Estonia. New switch panel and wiring, new cushions.</dd></div>
+      <div><dt>First sail</dt><dd>June 2025</dd></div>
+      <div><dt>Now</dt><dd>Lofoten, Norway</dd></div>
+    </dl>
+  </div>
+
+  <ol class="story reveal" aria-label="The SofiMar story in pictures">
+    <li><figure><video muted loop playsinline preload="none" poster="media/bav-enne-poster.jpg" data-src="media/bav-enne.mp4"></video><figcaption><b>June 2024</b>Saloon after the fire</figcaption></figure></li>
+    <li><figure><img loading="lazy" src="media/bav-kai.jpg" alt="SofiMar at the dock, burnt interior in bags on the pontoon"><figcaption><b>June 2024</b>Burnt interior out on the dock</figcaption></figure></li>
+    <li><figure><img loading="lazy" src="media/bav-puit.jpg" style="object-position:50% 80%" alt="Sooty floor grating next to a freshly sanded one in the workshop"><figcaption><b>Dec 2024</b>Floor grating: before and after</figcaption></figure></li>
+    <li><figure><img loading="lazy" src="media/bav-wc.jpg" alt="SofiMar’s finished heads and passage"><figcaption><b>June 2025</b>Heads and passage finished</figcaption></figure></li>
+    <li><figure><img loading="lazy" src="media/bav-purjed.jpg" alt="SofiMar’s sails in the wind"><figcaption><b>June 2025</b>Under sail again</figcaption></figure></li>
+    <li><figure><img loading="lazy" src="media/bav-lofoten.jpg" alt="SofiMar in harbour in Lofoten, snowy mountains behind" style="object-position:58% 50%"><figcaption><b>Apr 2026</b>In Lofoten</figcaption></figure></li>
+  </ol>
+  <div class="story-nav"><button type="button" class="sn-prev" aria-label="Previous picture">←</button><button type="button" class="sn-next" aria-label="Next picture">→</button></div>
+
+  <figure class="bleed bleed-img reveal">
+    <img loading="lazy" src="media/bav-lofoten.jpg" alt="SofiMar in a Lofoten harbour, name on the hull, snowy mountains behind">
+    <figcaption>SofiMar in Lofoten, April 2026. Two years after fire went through the saloon.</figcaption>
+  </figure>
+</article>
+
+<section class="faq reveal" aria-label="Questions">
+  <h3>Do you pay off the owner’s unpaid berth fees?</h3>
+  <p>No. We help the harbour get rid of the boat that keeps the debt growing.</p>
+</section>
+
+<section class="close reveal" id="kontakt">
+  <h2>Is there a boat in your harbour that nobody uses<span class="dot">?</span></h2>
+  <p>Send us the boat’s location and a couple of photos.</p>
+  <div class="contact">
+    <p class="c-name">Pärtel Orusalu</p>
+    <a class="c-line" href="tel:+37256714944"><span class="c-lab">Phone</span><span class="c-val">+372 5671 4944</span></a>
+    <a class="c-line" href="mailto:info@hauledout.com"><span class="c-lab">Email</span><span class="c-val">info@hauledout.com</span></a>
+  </div>
+</section>
+
+<footer><span>Hauled Out</span><span class="mono">hauledout.com</span></footer>
+
+<script src="site.js?v=13"></script>
 </body>
 </html>

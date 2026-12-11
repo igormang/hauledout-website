@@ -1,0 +1,179 @@
+/* Hauled Out müügileht: paatide nimekiri, paadi leht, galerii ja küsimuste vorm.
+   Põhistiilid (värvid, kiri, menüü, keelevalik) tulevad failist site.css. */
+:root{
+  --shadow:rgba(16,26,34,.14); --scrim:rgba(6,13,19,.94); --scrim-ink:#fff; --scrim-btn:rgba(255,255,255,.14);
+  --ok:#256B43; --ok-bg:#DFF0E5; --warn:#7E520A; --warn-bg:#F6E9CF; --info:#1F5480; --info-bg:#DEEAF4;
+  --svg-water:#B7C8D6; --svg-sea:#D2DDE6; --svg-hull:#fff; --svg-sail:#fff; --svg-outline:#101A22; --svg-boot:#101A22;
+  --svg-wood:#9C7A55; --svg-stand:#3B4C5A; --svg-gravel:#A9B5BF; --svg-ground:#CBD3DA; --svg-islet:#BCCAD6;
+}
+a.logo{color:inherit;text-decoration:none}
+.sale{padding:clamp(40px,7vh,88px) var(--pad) clamp(56px,9vh,104px)}
+.sale h1{margin:0;font:700 clamp(40px,6vw,96px)/.95 "Archivo";font-variation-settings:"wdth" 116;letter-spacing:-.035em;max-width:16ch}
+.sale .lead{margin:22px 0 0}
+.boats-head{margin-bottom:32px}
+.filters{margin-top:28px}
+.ask{padding:clamp(56px,9vh,104px) var(--pad);border-top:1px solid var(--rule)}
+.ask-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.ask h2{font-size:clamp(32px,4.4vw,64px)}
+.ask .contact{margin-top:28px}
+.ask .c-head{margin:0 0 4px;font:500 12px/1.4 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+body.is-detail .sale{display:none}
+.detail-title{margin:0;font:800 clamp(30px,3.2vw,44px)/1.05 "Archivo";font-variation-settings:"wdth" 118;letter-spacing:-.01em;max-width:none}
+.detail-body h2{max-width:none;font:700 22px/1.2 "Archivo";font-variation-settings:"wdth" 112;letter-spacing:0}
+.boat-name{margin:0;font:700 22px/1.15 "Archivo";font-variation-settings:"wdth" 108}
+.boat-spec,.boat-note,.detail-sub,.detail-price,.detail-summary,.viewing{margin:0}
+.boat-view{padding-inline:var(--pad)}
+.btn-line{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+.btn-small{min-height:40px;padding:0 16px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn{border:0;cursor:pointer}
+html.no-scroll{overflow:hidden}
+:focus-visible{outline:2px solid #1F6FB2;outline-offset:2px}
+@media (max-width:900px){.ask-grid{grid-template-columns:minmax(0,1fr)}}
+
+.y-sea{fill:var(--svg-sea)}
+.y-islet{fill:var(--svg-islet)}
+.y-wave{fill:none;stroke:var(--svg-water);stroke-width:2.5;stroke-linecap:round}
+.y-ground{fill:var(--svg-ground)}
+.y-edge{stroke:var(--svg-outline);stroke-width:2}
+.y-shadow{fill:var(--svg-gravel);opacity:.55}
+.y-gravel{fill:none;stroke:var(--svg-gravel);stroke-width:3;stroke-linecap:round}
+.y-wood{fill:var(--svg-wood)}
+.y-grain{stroke:var(--svg-outline);stroke-width:1.2;opacity:.35}
+.y-anti{fill:var(--accent)}
+.y-hull{fill:var(--svg-hull)}
+.y-sail{fill:var(--svg-sail);stroke:var(--svg-outline);stroke-width:2;stroke-linejoin:round}
+.y-boot{fill:var(--svg-boot)}
+.y-cove{fill:none;stroke:var(--svg-boot);stroke-width:2.5}
+.y-win{fill:var(--svg-boot)}
+.y-ol{stroke:var(--svg-outline);stroke-width:2.5;stroke-linejoin:round}
+.y-out{fill:none;stroke:var(--svg-outline);stroke-width:2.5;stroke-linejoin:round}
+.y-rail,.y-mast{fill:none;stroke:var(--svg-outline);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.y-thin{fill:none;stroke:var(--svg-outline);stroke-width:1.6;stroke-linecap:round}
+.y-stand{fill:none;stroke:var(--svg-stand);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.y-ladder{fill:none;stroke:var(--svg-wood);stroke-width:4;stroke-linecap:round}
+.y-water{fill:var(--svg-water)}
+.y-engine{fill:var(--svg-boot)}
+
+/* ---------- Boat cards ---------- */
+.boats-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:28px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{font:inherit;font-size:.9375rem;font-weight:600;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer}
+.filters button:hover{border-color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.boat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media (max-width:1000px){.boat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.boat-grid{grid-template-columns:minmax(0,1fr)}}
+.boat{background:#fff;border:1px solid var(--rule);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit;transition:border-color .15s ease,box-shadow .15s ease}
+.boat:hover{border-color:var(--ink);box-shadow:0 6px 18px var(--shadow)}
+.boat-pic{position:relative;aspect-ratio:4/3;max-width:100%;background:var(--paper-2);border-bottom:1px solid var(--rule);overflow:hidden}
+.boat-pic svg,.boat-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.boat:hover .boat-pic img{transform:scale(1.03)}
+.boat.is-sold .boat-pic img,.boat.is-sold .boat-pic svg{filter:grayscale(.75);opacity:.7}
+.pic-note{position:absolute;right:12px;bottom:10px;font-family:"IBM Plex Mono",monospace;font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.badge-example,.badge-status{position:absolute;top:12px;font-family:"IBM Plex Mono",monospace;font-size:.6875rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:3px}
+.badge-example{left:12px;background:var(--ink);color:var(--paper)}
+.badge-status{right:12px}
+.badge-reserved{background:var(--warn-bg);color:var(--warn)}
+.badge-sold{background:var(--ink);color:var(--paper)}
+.boat-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.boat-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.chip{font-size:.8125rem;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.chip-ready{background:var(--ok-bg);color:var(--ok)}
+.chip-refurbished{background:var(--info-bg);color:var(--info)}
+.chip-project{background:var(--warn-bg);color:var(--warn)}
+.chip-sold{background:var(--ink);color:var(--paper)}
+.boat-origin{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--ink-2)}
+.boat-spec{font-family:"IBM Plex Mono",monospace;font-size:.875rem;font-variant-numeric:tabular-nums}
+.boat-note{color:var(--ink-2);font-size:.9375rem}
+.boat-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.boat-price{font-family:"Archivo",sans-serif;font-weight:800;font-stretch:112%;font-variation-settings:"wdth" 112;font-size:1.5rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.boat-go{font-weight:700;font-size:.9375rem;color:var(--accent);white-space:nowrap}
+.empty{padding:40px 20px;border:1px dashed var(--rule);border-radius:4px;color:var(--ink-2);text-align:center}
+
+/* ---------- Boat page ---------- */
+.boat-view{padding-block:20px clamp(48px,7vw,88px)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-bottom:12px;font-weight:600;text-decoration:none;color:var(--ink-2)}
+.back:hover{color:var(--ink)}
+.detail-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+@media (max-width:900px){.detail-grid{grid-template-columns:minmax(0,1fr)}}
+.gallery{display:grid;gap:10px;min-width:0}
+.stage{position:relative;border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:var(--paper-2)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/3;max-width:100%;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;margin:0;scroll-snap-align:start;cursor:zoom-in}
+.slide.is-empty{cursor:default}
+.slide img,.slide svg{width:100%;height:100%;object-fit:cover;display:block}
+.stage-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);font:inherit;font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 1px 6px var(--shadow);opacity:.92}
+.stage-btn:hover{opacity:1}
+.stage-prev{left:12px}
+.stage-next{right:12px}
+.stage-count{position:absolute;right:12px;bottom:12px;font-family:"IBM Plex Mono",monospace;font-size:.75rem;background:var(--ink);color:var(--paper);padding:3px 8px;border-radius:3px;font-variant-numeric:tabular-nums}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.thumb{flex:0 0 76px;height:57px;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;cursor:pointer;background:var(--paper-2)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb[aria-current="true"]{border-color:var(--accent)}
+.buybox{display:grid;gap:14px;align-content:start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 88px);min-width:0}
+@media (max-width:900px){.buybox{position:static}}
+.detail-title{font-size:clamp(1.75rem,1.2rem + 2vw,2.5rem);font-weight:800;font-stretch:118%;font-variation-settings:"wdth" 118;line-height:1.05;letter-spacing:-.01em}
+.detail-sub{font-family:"IBM Plex Mono",monospace;font-size:.875rem;color:var(--ink-2)}
+.detail-price{font-family:"Archivo",sans-serif;font-weight:800;font-stretch:112%;font-variation-settings:"wdth" 112;font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.detail-summary{color:var(--ink-2)}
+.keyfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:4px 0 0;border-top:1px solid var(--rule)}
+.keyfacts div{padding:10px 0;border-bottom:1px solid var(--rule);min-width:0}
+.keyfacts div:nth-child(odd){padding-right:12px}
+.keyfacts dt{font-family:"IBM Plex Mono",monospace;font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.keyfacts dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+.viewing{font-size:.9375rem;color:var(--ink-2)}
+.detail-body{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);margin-top:clamp(36px,5vw,64px)}
+@media (max-width:900px){.detail-body{grid-template-columns:minmax(0,1fr)}}
+.detail-body h2{font-size:1.375rem;font-stretch:112%;font-variation-settings:"wdth" 112;margin-bottom:12px}
+.desc{display:grid;gap:12px;align-content:start;max-width:68ch;min-width:0}
+.desc h3{font-size:1.0625rem;margin-top:12px}
+.equip{margin:0;padding-left:1.1em;display:grid;gap:4px;color:var(--ink-2)}
+.spec-table{margin:0;border-top:1px solid var(--rule)}
+.spec-table div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.spec-table dt{color:var(--ink-2);font-size:.9375rem}
+.spec-table dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.not-found{padding-block:40px;display:grid;gap:16px;justify-items:start}
+
+/* ---------- Lightbox ---------- */
+.lightbox{position:fixed;inset:0;z-index:50;background:var(--scrim);display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 64px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 56px) max(16px,env(safe-area-inset-left,0px))}
+.lightbox img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.lb-btn{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:var(--scrim-btn);color:var(--scrim-ink);font:inherit;font-size:1.75rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.lb-close{top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 12px)}
+.lb-prev{left:calc(env(safe-area-inset-left,0px) + 12px);top:50%;transform:translateY(-50%)}
+.lb-next{right:calc(env(safe-area-inset-right,0px) + 12px);top:50%;transform:translateY(-50%)}
+.lb-count{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);font-family:"IBM Plex Mono",monospace;font-size:.875rem;color:var(--scrim-ink);font-variant-numeric:tabular-nums}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media (max-width:900px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:clamp(18px,3vw,32px);min-width:0;display:grid;gap:14px}
+.panel-intro{color:var(--ink-2)}
+.form{display:grid;gap:16px;margin-top:6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+.field{display:grid;gap:6px;min-width:0;align-content:start}
+.field label{font-size:.875rem;font-weight:600}
+.req{font-weight:400;color:var(--ink-2);font-size:.8125rem}
+input,select,textarea{font:inherit;font-size:1rem;width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink)}
+textarea{min-height:112px;resize:vertical;line-height:1.5}
+input:hover,select:hover,textarea:hover{border-color:var(--ink-2)}
+.privacy{font-size:.8125rem;color:var(--ink-2)}
+.result{display:grid;gap:14px}
+.result h3:focus{outline:none}
+.result p{color:var(--ink-2)}
+.result pre{margin:0;padding:16px;background:var(--paper);border:1px solid var(--rule);border-radius:4px;font-family:"IBM Plex Mono",monospace;font-size:.875rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;max-height:340px;overflow:auto}
+
+
+/* uue lehe parandused vana stiili peale */
+[hidden]{display:none !important}
+.boats-head{display:block}
+.boats-head .eyebrow{margin-bottom:18px}
+/* kontaktiplokk heledal taustal (avalehel on see tumedal) */
+.ask .contact{border-top-color:var(--rule)}
+.ask .c-name,.ask .c-line{color:var(--ink);border-bottom-color:var(--rule)}
+.ask .c-lab{color:var(--ink-2)}
+.ask .c-val{text-decoration-color:var(--rule)}

@@ -4,17 +4,18 @@ Leht on lihtne staatiline veebileht. Andmebaasi ega kuutasu pole vaja.
 Paadid ja nende pildid on samas GitHubi hoidlas kui leht ise. Halduspaneelis (`/admin/`) lisad ja muudad paate,
 ja iga salvestus avaldab lehe umbes minutiga uuesti.
 
-Keeled: soome, rootsi, inglise, eesti. Keel valitakse külastaja brauseri järgi, ülaservas saab seda vahetada.
+Keeled: soome, rootsi, prantsuse, inglise. Avaleht suunab soome, rootsi või prantsuse keelega brauseri õigele lehele, ülaservas saab keelt lipuga vahetada.
 
 ## Failid
 
 | Fail / kaust | Mis seal on |
 |---|---|
-| `index.html`, `style.css`, `app.js` | avalik leht |
+| `index.html` (inglise), `fi.html`, `sv.html`, `fr.html`, `site.css`, `site.js`, `media/` | avaleht. Ära muuda neid käsitsi: need tehakse failist `proovid/demo/et.html` skriptiga `proovid/demo/tolgi.py` |
+| `boats.html`, `boats.css`, `boats.js` | müügileht (loeb `boats.json`-i) |
 | `boats.json` | paatide andmed. **Käsitsi pole vaja muuta, seda teeb halduspaneel** |
 | `images/boats/` | paatide pildid (tekib esimese pildi lisamisel) |
 | `admin/` | halduspaneel, aadress `sinuleht/admin/` |
-| `app.js` alguses **SEADED** | e-post, telefon, ostjate vormi aadress |
+| `boats.js` alguses **SEADED** | e-post, telefon, ostjate vormi aadress |
 
 ---
 
@@ -26,7 +27,7 @@ Keeled: soome, rootsi, inglise, eesti. Keel valitakse külastaja brauseri järgi
    Nimi: `hauledout-website`, vali **Public**, vajuta **Create repository**.
 3. Uues hoidlas vajuta **uploading an existing file**.
    Ava Finderis kaust `hauledout-website` ja lohista **kogu selle sisu** brauseri aknasse
-   (`index.html`, `style.css`, `app.js`, `boats.json`, `README.md` ja kaust `admin`).
+   (kõik selle kausta failid ja kaustad `admin` ning `media`).
    Vajuta **Commit changes**.
 4. (Soovitatav) **Add file → Create new file**, nimeks `.nojekyll`, sisu jäta tühjaks, **Commit changes**.
    See fail on kaustas olemas, aga Mac peidab punktiga algavad failid ja need ei pruugi üles minna.
@@ -62,7 +63,7 @@ Võti lubab halduspaneelil sinu nimel ainult **sellesse ühte hoidlasse** faile 
 Ilma selleta koostab vorm valmis sõnumi, mille ostja kopeerib ja saadab sulle meiliga.
 1. Tee tasuta konto https://formspree.io ja loo uus vorm.
 2. Kopeeri vormi aadress (nt `https://formspree.io/f/abcdwxyz`).
-3. GitHubis ava `app.js`, vajuta pliiatsit ja pane aadress `formEndpoint: ""` jutumärkide vahele. **Commit changes**.
+3. GitHubis ava `boats.js`, vajuta pliiatsit ja pane aadress `formEndpoint: ""` jutumärkide vahele. **Commit changes**.
 
 ---
 

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boats for sale · Hauled Out</title>
+<meta name="description" content="Boats for sale from Hauled Out. We take care of abandoned boats in Finnish and Swedish harbours and give them a new life.">
+<link rel="canonical" href="https://hauledout.com/boats">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css?v=13">
+<link rel="stylesheet" href="boats.css?v=2">
+</head>
+<body>
+
+<nav>
+  <a class="logo" data-home="" href="index.html"><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1 3h26l-3 6H4z" fill="#101A22"/><path d="M4 9h20l-2 4H6z" fill="#BC4129"/></svg>HAULED OUT</a>
+  <div class="nav-r">
+    <div class="nav-links" id="nav-links"><a data-home="#tood" href="index.html#tood" data-i18n="nav.work">Our work</a><a data-home="#kuidas" href="index.html#kuidas" data-i18n="nav.how">How it works</a><a href="#boats" aria-current="page" data-i18n="nav.sale">For sale</a></div>
+    <div class="lang"><button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-list" aria-label="Language: English"><span class="flag flag-en" aria-hidden="true"></span><span class="lang-code">EN</span><span class="chev" aria-hidden="true"></span></button><ul class="lang-list" id="lang-list" hidden><li><a href="?lang=fi" data-lang="fi" hreflang="fi" lang="fi"><span class="flag flag-fi" aria-hidden="true"></span>Suomi</a></li><li><a href="?lang=sv" data-lang="sv" hreflang="sv" lang="sv"><span class="flag flag-sv" aria-hidden="true"></span>Svenska</a></li><li><a href="?lang=fr" data-lang="fr" hreflang="fr" lang="fr"><span class="flag flag-fr" aria-hidden="true"></span>Français</a></li><li><a href="?lang=en" data-lang="en" hreflang="en" lang="en"><span class="flag flag-en" aria-hidden="true"></span>English</a></li></ul></div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-ico" aria-hidden="true"></span><span data-i18n="nav.menu">Menu</span></button>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="sale" id="boats">
+    <div class="boats-head">
+      <p class="eyebrow" data-i18n="boats.eyebrow">For sale</p>
+      <h1 data-i18n="boats.h2">Boats looking for a new owner</h1>
+      <p class="lead" data-i18n="boats.lead"></p>
+      <div class="filters" role="group" data-i18n-aria="aria.filter" aria-label="Filter boats">
+        <button type="button" data-filter="all" aria-pressed="true" data-i18n="boats.all">All</button>
+        <button type="button" data-filter="sail" aria-pressed="false" data-i18n="boats.sail">Sailboats</button>
+        <button type="button" data-filter="motor" aria-pressed="false" data-i18n="boats.motor">Motorboats</button>
+      </div>
+    </div>
+    <div class="boat-grid" id="boatGrid"></div>
+    <p class="empty" id="boatEmpty" hidden></p>
+  </section>
+
+  <section class="boat-view" id="boatView" hidden>
+    <a class="back" href="#boats"><span aria-hidden="true">←</span> <span data-i18n="detail.back">All boats</span></a>
+    <div id="boatDetail"></div>
+  </section>
+
+  <section class="ask" id="ask">
+    <div class="ask-grid">
+      <div>
+        <h2 data-i18n="ask.h">Ask about a boat</h2>
+        <p class="lead" data-i18n="ask.p"></p>
+        <div class="contact">
+          <p class="c-head" data-i18n="ask.direct">Or contact us directly</p>
+          <p class="c-name">Pärtel Orusalu</p>
+          <a class="c-line" href="tel:+37256714944"><span class="c-lab" data-i18n="c.phone">Phone</span><span class="c-val">+372 5671 4944</span></a>
+          <a class="c-line" href="mailto:info@hauledout.com"><span class="c-lab" data-i18n="c.email">Email</span><span class="c-val">info@hauledout.com</span></a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <form class="form" id="formAsk">
+          <input type="hidden" name="form_type" value="buyer">
+          <div class="row">
+            <div class="field">
+              <label for="bName"><span data-i18n="f.name">Your name</span> <span class="req" data-i18n="f.req">required</span></label>
+              <input id="bName" name="name" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="bEmail"><span data-i18n="f.email">Email</span> <span class="req" data-i18n="f.req">required</span></label>
+              <input id="bEmail" name="email" type="email" required autocomplete="email">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="bPhone"><span data-i18n="f.phone">Phone</span></label>
+              <input id="bPhone" name="phone" type="tel" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="bBoat"><span data-i18n="f.boat">Which boat?</span></label>
+              <select id="bBoat" name="boat"></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="bMessage"><span data-i18n="f.message">Message</span> <span class="req" data-i18n="f.req">required</span></label>
+            <textarea id="bMessage" name="message" rows="5" required data-i18n-ph="f.messagePh"></textarea>
+          </div>
+          <p class="privacy" data-i18n="f.privacy"></p>
+          <div><button class="btn btn-primary" type="submit" data-i18n="f.submitBuyer">Send question</button></div>
+        </form>
+        <div class="result" id="result" hidden aria-live="polite">
+          <h3 id="resultH" tabindex="-1"></h3>
+          <p id="resultP"></p>
+          <pre id="resultMsg"></pre>
+          <div class="cta-row">
+            <button class="btn btn-primary btn-small" type="button" id="copyMsg" data-copy="resultMsg" data-i18n="res.copyMsg">Copy message</button>
+            <button class="btn btn-line btn-small" type="button" id="editMsg" data-i18n="res.edit">Edit message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><span>Hauled Out</span><span class="mono">hauledout.com</span></footer>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" data-i18n-aria="detail.photos" aria-label="Photos">
+  <img id="lbImg" alt="">
+  <button type="button" class="lb-btn lb-close" id="lbClose" data-i18n-aria="detail.close" aria-label="Close">×</button>
+  <button type="button" class="lb-btn lb-prev" id="lbPrev" data-i18n-aria="detail.prev" aria-label="Previous photo">‹</button>
+  <button type="button" class="lb-btn lb-next" id="lbNext" data-i18n-aria="detail.next" aria-label="Next photo">›</button>
+  <span class="lb-count" id="lbCount"></span>
+</div>
+
+<script src="boats.js?v=1"></script>
+</body>
+</html>
