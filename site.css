@@ -15,7 +15,7 @@ img,video{display:block;max-width:100%}
 /* ---------- nav + avakuva (suund C) ---------- */
 nav{position:relative;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);opacity:0;animation:fade .8s var(--ease-out) .1s forwards}
 .logo{display:flex;align-items:center;gap:10px;white-space:nowrap;font:800 15px/1 "Archivo";font-variation-settings:"wdth" 125;letter-spacing:.05em}
-.logo svg{width:28px;height:14px}
+.logo svg{width:22px;height:22px;flex:none}
 .nav-r{display:flex;align-items:center;gap:26px;font-size:14px}
 .nav-links{display:flex;gap:26px}
 .nav-r a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-2);text-decoration:none;transition:color .2s}
