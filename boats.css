@@ -175,5 +175,5 @@ input:hover,select:hover,textarea:hover{border-color:var(--ink-2)}
 /* kontaktiplokk heledal taustal (avalehel on see tumedal) */
 .ask .contact{border-top-color:var(--rule)}
 .ask .c-name,.ask .c-line{color:var(--ink);border-bottom-color:var(--rule)}
-.ask .c-lab{color:var(--ink-2)}
+.ask .c-lab,.ask .c-note{color:var(--ink-2)}
 .ask .c-val{text-decoration-color:var(--rule)}
