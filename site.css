@@ -7,7 +7,7 @@
 html{scroll-behavior:smooth}
 html,body{margin:0;background:var(--paper);color:var(--ink);font-family:"Archivo",system-ui,sans-serif}
 img,video{display:block;max-width:100%}
-.mono,.eyebrow,.case-no,.case-meta,.spec dt,.story figcaption b,.ba-tag,.ba-tabs button,.lang-code,.kicker,footer .mono{font-family:"IBM Plex Mono",monospace}
+.mono,.eyebrow,.case-no,.case-meta,.spec dt,.story figcaption b,.ba-tag,.ba-tabs button,.lang-code,footer .mono{font-family:"IBM Plex Mono",monospace}
 .dot{color:var(--accent)}
 
 .demo-flag{position:fixed;right:12px;bottom:12px;z-index:50;padding:6px 10px;border-radius:2px;background:var(--ink);color:var(--paper);font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
@@ -64,8 +64,8 @@ nav{position:relative;z-index:30;display:flex;align-items:center;justify-content
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,18,25,.86) 0%,rgba(10,18,25,.62) 42%,rgba(10,18,25,.18) 78%,rgba(10,18,25,0) 100%),linear-gradient(to right,rgba(10,18,25,.4),rgba(10,18,25,0) 65%)}
 .hero-txt{text-shadow:0 1px 18px rgba(10,18,25,.35)}
 .hero-txt{position:relative;z-index:1;width:100%;padding:clamp(24px,5vw,64px)}
-.kicker{display:flex;align-items:flex-start;max-width:34em;line-height:1.5;gap:10px;margin:0 0 20px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:0;animation:fadeUp 1s var(--ease-out) .2s forwards}
-.kicker::before{content:"";flex:none;width:8px;height:8px;margin-top:.45em;border-radius:50%;background:var(--accent)}
+.kicker{display:flex;align-items:flex-start;max-width:22em;gap:.45em;margin:0 0 .7em;font:600 clamp(22px,2.5vw,38px)/1.15 "Archivo",sans-serif;font-variation-settings:"wdth" 108;letter-spacing:-.01em;color:#fff;opacity:0;animation:fadeUp 1s var(--ease-out) .2s forwards}
+.kicker::before{content:"";flex:none;width:.42em;height:.42em;margin-top:.38em;border-radius:50%;background:var(--accent)}
 h1{margin:0;font:700 clamp(44px,7.4vw,124px)/.94 "Archivo";font-variation-settings:"wdth" 116;letter-spacing:-.035em;text-wrap:balance}
 h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
 h1 .line>span{display:block;transform:translateY(105%);animation:rise 1.2s var(--ease-out) forwards}
